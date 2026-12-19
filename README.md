@@ -5,7 +5,7 @@ An interactive, responsive personal profile card built using HTML, CSS, and Java
 ## Live Demo & Repository
 
 - Live Website (Vercel): https://avefold-profile-card-silk.vercel.app
-- GitHub Repository: https://github.com
+- GitHub Repository: https://github.com/Tushar2762/avefold-profile-card
 
 ## Features Built
 
