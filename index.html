@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdf2f8">
+  <title>Tushar Kalugade | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #fdf2f8; --page-end: #fdf2f8; --card: #ffffff; --text: #27212b; --muted: #817685;
+      --line: #eee7f0; --accent: #FF0000; --accent-dark: #CC0000;
+      --chip: #fff1f2; --shadow: 0 22px 65px rgb(77 47 94 / 15%);
+      --field: #fffafd; --overlay: rgb(35 24 39 / 52%);
+      --green-bg: #ecfdf5; --green-border: #a7f3d0; --green-text: #059669;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111113; --page-end: #21171d; --card: #18181b; --text: #fafafa; --muted: #aaa3ad;
+      --line: #34343a; --accent: #FF0000; --accent-dark: #CC0000;
+      --chip: #3a2027; --shadow: 0 24px 70px rgb(0 0 0 / 46%);
+      --field: #222226; --overlay: rgb(0 0 0 / 74%);
+      --green-bg: #123329; --green-border: #176b50; --green-text: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 28px; display: grid; place-items: center;
+      background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 49%), var(--page);
+      color: var(--text); font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .3s, color .3s;
+    }
+    button, input, textarea { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .profile-card {
+      position: relative; width: min(100%, 490px); padding: 42px 38px 34px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 26px; background: var(--card);
+      box-shadow: var(--shadow); text-align: center;
+      transition: transform .3s ease, box-shadow .3s ease, background-color .3s, border-color .3s;
+    }
+    .profile-card:hover { transform: translateY(-4px); box-shadow: 0 30px 82px rgb(148 52 92 / 18%); }
+    :root[data-theme="dark"] .profile-card:hover { box-shadow: 0 30px 82px rgb(0 0 0 / 42%); }
+    .profile-card::before { position: absolute; inset: 0 0 auto; height: 7px; background: linear-gradient(90deg, #f17ca6, #ffc3d9); content: ""; }
+    .theme-toggle {
+      position: absolute; z-index: 1; top: 20px; right: 20px; display: grid; width: 42px; height: 42px; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--text);
+      cursor: pointer; font-size: 19px; transition: transform .25s, background-color .25s;
+    }
+    .theme-toggle:hover { transform: rotate(15deg) scale(1.08); }
+    .theme-toggle:focus-visible, .icon-button:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar-wrap { position: relative; width: 112px; margin: 15px auto 20px; }
+    .avatar {
+      display: grid; width: 108px; height: 108px; place-items: center; overflow: hidden;
+      border: 5px solid var(--card); border-radius: 50%; background: linear-gradient(135deg, #ffe1ed, #ffd1df);
+      box-shadow: 0 0 0 1px var(--line); color: #a52e60; font-size: 34px; font-weight: 750; letter-spacing: -2px;
+      transition: transform .3s ease;
+    }
+    .profile-card:hover .avatar { transform: scale(1.04); }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-edit {
+      position: absolute; right: 0; bottom: 1px; display: grid; width: 36px; height: 36px; place-items: center;
+      border: 3px solid var(--card); border-radius: 50%; background: var(--accent); color: #fff;
+      box-shadow: 0 3px 10px rgb(90 22 52 / 22%); cursor: pointer; transition: transform .2s, background .2s;
+    }
+    .avatar-edit:hover { transform: scale(1.1); background: var(--accent-dark); }
+    .eyebrow { margin: 0 0 6px; color: var(--accent-dark); font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(27px, 7vw, 34px); letter-spacing: -.045em; line-height: 1.2; overflow-wrap: anywhere; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+    .bio { margin: 13px auto 0; max-width: 360px; color: var(--muted); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .divider { height: 1px; margin: 23px 0 18px; background: var(--line); }
+    h2 { margin: 0 0 12px; font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+    .skill { padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--accent) 19%, transparent); border-radius: 999px; background: var(--chip); color: var(--accent-dark); font-size: 13px; font-weight: 650; transition: transform .2s ease, box-shadow .2s ease, background-color .25s; }
+    .skill:hover { transform: translateY(-3px); box-shadow: 0 7px 16px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .primary-skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .skill.primary { display: grid; min-height: 52px; padding: 8px 5px; place-items: center; overflow-wrap: anywhere; font-size: 14px; font-weight: 750; }
+    .more-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); color: var(--accent-dark); cursor: pointer; font-size: 13px; font-weight: 750; transition: transform .2s, border-color .2s, background .2s; }
+    .more-toggle:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--chip); }
+    .more-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .more-skills { display: grid; gap: 19px; margin-top: 20px; animation: reveal .24s ease both; }
+    .more-skills[hidden] { display: none; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .skill-subsection h2 { margin-bottom: 11px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 17px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; font-size: 14px; font-weight: 700; box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 24%, transparent); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, background .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 9px 20px color-mix(in srgb, var(--accent) 32%, transparent); filter: brightness(1.04); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn.secondary { background: var(--card); color: var(--accent-dark); box-shadow: none; }
+    .btn.secondary:hover { background: var(--chip); }
+    .btn.danger { border-color: #d85672; background: transparent; color: #c84462; box-shadow: none; }
+    .email { margin: 9px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .footer { margin: 20px 0 0; color: var(--muted); font-size: 13px; }
+    .toast { position: fixed; z-index: 20; right: 24px; bottom: 24px; max-width: calc(100vw - 36px); padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); box-shadow: var(--shadow); font-size: 14px; font-weight: 700; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    dialog { width: min(560px, calc(100% - 28px)); max-width: 560px; max-height: min(90vh, 850px); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 30px 100px rgb(35 10 25 / 30%); }
+    dialog::backdrop { background: var(--overlay); backdrop-filter: blur(4px); }
+    .modal-content { padding: 26px; }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .modal-header h2 { margin: 0; font-size: 21px; letter-spacing: -.02em; text-transform: none; }
+    .modal-header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .icon-button { flex: 0 0 auto; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--field); color: var(--text); cursor: pointer; transition: transform .2s; }
+    .icon-button:hover { transform: rotate(90deg); }
+    .photo-picker { display: flex; align-items: center; gap: 15px; margin: 4px 0 19px; padding: 13px; border: 1px dashed var(--line); border-radius: 15px; background: var(--field); }
+    .modal-avatar-wrap { position: relative; flex: 0 0 auto; width: 68px; height: 68px; }
+    .modal-avatar { width: 68px; height: 68px; border-width: 3px; font-size: 22px; }
+    .modal-avatar-edit { right: -3px; bottom: -2px; width: 28px; height: 28px; border-width: 2px; font-size: 12px; }
+    .photo-picker p { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+    .photo-picker .btn { min-height: 34px; padding: 6px 11px; font-size: 12px; }
+    .photo-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .field input, .field textarea { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--field); color: var(--text); font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 17%, transparent); }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field small { color: var(--muted); font-size: 11px; }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 21px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .modal-actions-right { display: flex; flex-wrap: wrap; gap: 9px; margin-left: auto; }
+    .file-input { display: none; }
+    @media (max-width: 520px) {
+      body { padding: 16px; }
+      .profile-card { padding: 38px 21px 27px; border-radius: 22px; }
+      .theme-toggle { top: 15px; right: 15px; }
+      .avatar-wrap { margin-top: 20px; }
+      .skill.primary { min-height: 48px; font-size: clamp(12px, 3.5vw, 14px); }
+      .modal-content { padding: 21px 18px 18px; }
+      .modal-actions { align-items: stretch; }
+      .modal-actions > .btn, .modal-actions-right { flex: 1 1 100%; }
+      .modal-actions-right .btn { flex: 1; }
+      .toast { right: 18px; bottom: 18px; left: 18px; max-width: none; text-align: center; }
+    }
+    @media (max-width: 380px) { .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    body { overflow-x: hidden; background: linear-gradient(135deg, var(--page), var(--page-end)); }
+    .profile-card { width: min(100%, 500px); padding: 0; border-radius: 24px; border-color: color-mix(in srgb, var(--line) 80%, transparent); }
+    .profile-card:hover { transform: translateY(-3px); }
+    .profile-card::before { display: none; }
+    .theme-toggle { top: 15px; right: 15px; border-color: rgb(255 255 255 / 55%); background: rgb(255 255 255 / 82%); color: #29232d; backdrop-filter: blur(10px); }
+    :root[data-theme="dark"] .theme-toggle { border-color: #44444b; background: #27272b; color: #fff; }
+    .profile-header { position: relative; height: 188px; background: #FFE5E5; }
+    :root[data-theme="dark"] .profile-header { background: #FFE5E5; }
+    .profile-avatar-wrap { position: absolute; left: 50%; bottom: -48px; width: 132px; margin: 0; transform: translateX(-50%); }
+    .profile-avatar { width: 128px; height: 128px; border: 5px solid #FF0000; background: linear-gradient(135deg, #FFE5E5, #FFF0F0); box-shadow: 0 7px 22px rgb(60 30 50 / 17%); color: #FF0000; }
+    .profile-content { padding: 60px 32px 28px; }
+    .eyebrow { display: none; }
+    .name-line { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; }
+    h1 { font-size: clamp(25px, 6vw, 31px); }
+    .verified-badge { display: inline-grid; flex: 0 0 auto; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: #3b82f6; color: #fff; font-size: 12px; line-height: 1; letter-spacing: 0; }
+    .role { margin-top: 7px; font-size: 14px; }
+    .about-block { margin: 22px auto 0; max-width: 360px; }
+    .about-block h2 { margin-bottom: 5px; color: var(--muted); font-size: 10px; letter-spacing: .16em; }
+    .bio { margin: 0 auto; font-size: 13px; line-height: 1.65; }
+    .divider { margin: 20px 0 18px; }
+    .skill-section h2, .skill-subsection h2 { margin-bottom: 11px; font-size: 10px; letter-spacing: .14em; }
+    .primary-skills { gap: 8px; }
+    .skill.primary { min-width: 0; min-height: 43px; padding: 7px 5px; border-color: #FFCCCC; border-radius: 14px; background: #FFF0F0; color: #CC0000; font-size: 13px; }
+    :root[data-theme="dark"] .skill.primary { border-color: #FFCCCC; background: #FFF0F0; color: #CC0000; }
+    .more-toggle { margin-top: 15px; border-color: #a7f3d0; background: #ecfdf5; color: #059669; }
+    .more-toggle:hover { border-color: #6ee7b7; background: #d1fae5; }
+    :root[data-theme="dark"] .more-toggle { border-color: #176b50; background: #123329; color: #6ee7b7; }
+    :root[data-theme="dark"] .more-toggle:hover { background: #174635; }
+    .more-skills { margin-top: 18px; padding: 16px; border: 1px solid var(--green-border); border-radius: 18px; background: color-mix(in srgb, var(--green-bg) 72%, transparent); }
+    .skill:not(.primary) { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .actions .btn { width: 100%; min-width: 0; min-height: 46px; border-radius: 14px; box-shadow: none; }
+    .actions .btn.secondary { border-color: var(--accent); background: transparent; color: var(--accent); }
+    .email { margin-top: 10px; }
+    .footer { margin-top: 17px; }
+    @media (max-width: 520px) {
+      body { padding: 18px 14px; }
+      .profile-card { width: 100%; }
+      .profile-header { height: 168px; }
+      .profile-content { padding: 58px 20px 24px; }
+      .more-skills { padding: 13px 10px; }
+    }
+    @media (max-width: 350px) {
+      body { padding-inline: 10px; }
+      .profile-content { padding-inline: 14px; }
+      .skill.primary { font-size: 11px; }
+      .actions { gap: 7px; }
+      .actions .btn { padding-inline: 8px; font-size: 12px; }
+      .skill { padding-inline: 10px; font-size: 12px; }
+    }
+    /* Profile card finishing details */
+    body { background: #fdf2f8; transition: background .3s ease, color .3s ease; }
+    :root[data-theme="dark"] body { background: #111113; }
+    .profile-header { height: 174px; background: #FFE5E5; transition: background .3s ease; }
+    :root[data-theme="dark"] .profile-header { background: #FFE5E5; }
+    .theme-toggle { z-index: 3; top: 13px; right: 16px; width: 38px; height: 38px; border-color: rgb(255 255 255 / 75%); background: rgb(255 255 255 / 78%); backdrop-filter: blur(8px); }
+    :root[data-theme="dark"] .theme-toggle { border-color: #55515a; background: #242428; color: #fff; }
+    .profile-avatar-wrap { bottom: -55px; width: 142px; }
+    .profile-avatar { width: 138px; height: 138px; border: 6px solid #FF0000; background: linear-gradient(135deg, #FFE5E5, #FFF0F0); color: #FF0000; }
+    .profile-avatar img { border-radius: 50%; }
+    .profile-avatar-wrap > .avatar-edit { right: auto; left: -1px; bottom: 3px; }
+    .open-badge { position: absolute; z-index: 2; right: -40px; bottom: -2px; white-space: nowrap; padding: 5px 9px; border: 2px solid #fff; border-radius: 999px; background: #fff; color: #16A34A; box-shadow: 0 3px 10px rgb(51 35 46 / 17%); font-size: 10px; font-weight: 750; }
+    :root[data-theme="dark"] .open-badge { border-color: #18181b; background: #fff; color: #16A34A; }
+    .profile-content { padding-top: 68px; }
+    .eyebrow { display: block; margin: 0 0 5px; color: #FF0000; font-size: 10px; letter-spacing: .16em; }
+    :root[data-theme="dark"] .eyebrow { color: #FF0000; }
+    .name-line { gap: 7px; }
+    h1 { font-size: clamp(25px, 6vw, 30px); }
+    .verified-badge { width: 18px; height: 18px; font-size: 11px; }
+    .role { margin-top: 6px; font-size: 14px; }
+    .about-block { margin-top: 19px; }
+    .about-block h2 { color: #FF0000; }
+    :root[data-theme="dark"] .about-block h2 { color: #FF0000; }
+    .primary-skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .primary-tab { min-height: 38px; padding: 8px 14px; border: 1px solid #FFCCCC; border-radius: 999px; background: #FFF0F0; color: #CC0000; cursor: pointer; font-size: 13px; font-weight: 700; transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
+    .primary-tab:hover { transform: translateY(-2px); border-color: #FF0000; }
+    .primary-tab[aria-selected="true"] { border-color: #FF0000; background: #FF0000; color: #fff; box-shadow: 0 5px 13px rgb(255 0 0 / 24%); }
+    :root[data-theme="dark"] .primary-tab { border-color: #FFCCCC; background: #FFF0F0; color: #CC0000; }
+    :root[data-theme="dark"] .primary-tab[aria-selected="true"] { border-color: #FF0000; background: #FF0000; color: #fff; }
+    .skill-detail { margin-top: 14px; padding: 14px 15px; border: 1px solid #e5e7eb; border-radius: 14px; background: #f9fafb; text-align: left; }
+    :root[data-theme="dark"] .skill-detail { border-color: #3f3f46; background: #232327; }
+    .skill-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .skill-detail-title { margin: 0; color: var(--text); font-size: 14px; font-weight: 750; }
+    .skill-percent { color: #FF0000; font-size: 12px; font-weight: 750; }
+    :root[data-theme="dark"] .skill-percent { color: #FF0000; }
+    .progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: #e5e7eb; }
+    :root[data-theme="dark"] .progress-track { background: #414149; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #FF0000; transition: width .45s ease; }
+    .skill-description { margin: 9px 0 0; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+    .more-toggle { border: 1px solid #10b981; background: #ecfdf5; color: #047857; }
+    .more-toggle:hover { border-color: #059669; background: #d1fae5; }
+    :root[data-theme="dark"] .more-toggle { border-color: #10b981; background: #123329; color: #6ee7b7; }
+    :root[data-theme="dark"] .more-toggle:hover { background: #174635; }
+    .actions .btn:not(.secondary) { background: #FF0000; border-color: #FF0000; color: #fff; }
+    .actions .btn:not(.secondary):hover { background: #CC0000; border-color: #CC0000; }
+    .actions .btn.secondary { border-color: #e5e7eb; background: #fff; color: #374151; }
+    .actions .btn.secondary:hover { border-color: #FF0000; background: #FFF0F0; color: #CC0000; }
+    :root[data-theme="dark"] .actions .btn.secondary { border-color: #4b4650; background: #202024; color: #f4f4f5; }
+    :root[data-theme="dark"] .actions .btn.secondary:hover { border-color: #FF0000; background: #FFF0F0; color: #CC0000; }
+    .footer { margin: 15px 0 0; color: var(--muted); font-size: 12px; font-style: italic; }
+    .social-links { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 12px 0 0; }
+    .social-link { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s, background .2s, transform .2s; }
+    .social-link:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--chip); color: var(--accent); }
+    .social-link svg { width: 17px; height: 17px; fill: currentColor; }
+    @media (max-width: 520px) {
+      .profile-header { height: 160px; }
+      .profile-content { padding-top: 66px; }
+      .open-badge { right: -46px; }
+      .primary-tab { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" aria-labelledby="profile-name">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">&#9790;</button>
+    <div class="profile-header">
+      <div class="avatar-wrap profile-avatar-wrap">
+        <div class="avatar profile-avatar" id="profile-avatar" aria-label="Profile picture">TK</div>
+        <button class="avatar-edit icon-button" id="avatar-edit-button" type="button" aria-label="Change profile picture" title="Change profile picture">&#128247;</button>
+        <span class="open-badge">&#128188; Open to Work</span>
+      </div>
+    </div>
+    <div class="profile-content">
+    <p class="eyebrow">Personal Profile</p>
+    <h1 class="name-line"><span id="profile-name">Tushar Kalugade</span><span class="verified-badge" aria-label="Verified">&#10003;</span></h1>
+    <p class="role" id="profile-role">Software Engineer | Full-Stack Developer</p>
+    <nav class="social-links" aria-label="Profile links">
+      <a class="social-link" id="linkedin-link" href="https://www.linkedin.com/in/tushar-kalugade-23b38434a/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.86 0 1.55-.67 1.55-1.5v-17c0-.83-.69-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.73A1.73 1.73 0 1 1 6.5 4.27a1.73 1.73 0 0 1 0 3.46ZM19 19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.6V19Z"/></svg>
+      </a>
+      <a class="social-link" id="github-link" href="https://github.com/Tushar2762" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.27-2.6 5.21-5.08 5.49.4.34.75 1.02.75 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+      </a>
+      <a class="social-link" id="resume-link" href="https://drive.google.com/file/d/1X_QInIJJjXDB4l79hBBegkne1cEhVc1p/view?usp=sharing" target="_blank" rel="noopener noreferrer" title="Resume" aria-label="Resume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5M7 12h10v1.5H7V12Zm0 3h10v1.5H7V15Zm0 3h7v1.5H7V18Z"/></svg>
+      </a>
+    </nav>
+    <section class="about-block" aria-labelledby="about-heading"><h2 id="about-heading">About</h2><p class="bio" id="profile-bio"></p></section>
+    <div class="divider"></div>
+    <section class="skill-section" aria-labelledby="primary-heading">
+      <h2 id="primary-heading">Primary Skills</h2>
+      <div class="primary-skills" id="primary-skills" role="tablist" aria-label="Primary skills"></div>
+      <div class="skill-detail" id="skill-detail" aria-live="polite">
+        <div class="skill-detail-head"><p class="skill-detail-title" id="skill-detail-title">Java</p><span class="skill-percent" id="skill-percent">90%</span></div>
+        <div class="progress-track" role="progressbar" id="skill-progress" aria-label="Skill proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><div class="progress-fill" id="skill-progress-fill"></div></div>
+        <p class="skill-description" id="skill-description">Building reliable applications with object-oriented Java and its ecosystem.</p>
+      </div>
+    </section>
+    <button class="more-toggle" id="more-toggle" type="button" aria-expanded="false" aria-controls="more-skills">More Skills (+12) <span aria-hidden="true">&#9662;</span></button>
+    <div class="more-skills" id="more-skills" hidden>
+      <section class="skill-subsection" aria-labelledby="technical-heading">
+        <h2 id="technical-heading">Additional Technical Skills</h2>
+        <div class="skills" id="additional-skills"></div>
+      </section>
+      <section class="skill-subsection" aria-labelledby="soft-heading">
+        <h2 id="soft-heading">Soft Skills</h2>
+        <div class="skills" id="soft-skills"></div>
+      </section>
+    </div>
+    <div class="actions">
+      <button class="btn" id="edit-profile-button" type="button"><span aria-hidden="true">&#9998;</span> Edit Profile</button>
+      <button class="btn secondary" id="copy-button" type="button" aria-label="Copy email address to clipboard"><span aria-hidden="true">&#128203;</span> Copy Email</button>
+    </div>
+    <p class="email" id="profile-email">tusharkalugade2762@gmail.com</p>
+    <p class="footer">Building thoughtful things with technology</p>
+    </div>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="modal-title">
+    <form class="modal-content" id="profile-form">
+      <div class="modal-header">
+        <div><h2 id="modal-title">Edit your profile</h2><p>Make changes and save to update your card.</p></div>
+        <button class="icon-button" id="close-modal" type="button" aria-label="Close editor">&#10005;</button>
+      </div>
+      <div class="photo-picker">
+        <div class="modal-avatar-wrap">
+          <div class="avatar modal-avatar" id="modal-avatar" aria-label="Profile picture preview">TK</div>
+          <button class="avatar-edit modal-avatar-edit icon-button" id="modal-avatar-edit-button" type="button" aria-label="Choose profile picture">&#128247;</button>
+        </div>
+        <div><p>Profile picture</p><div class="photo-actions"><button class="btn secondary" id="choose-photo-button" type="button">Choose image</button><button class="btn danger" id="remove-photo-button" type="button">Remove Photo</button></div></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="edit-name">Name</label><input id="edit-name" name="name" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="field"><label for="edit-role">Role</label><input id="edit-role" name="role" type="text" maxlength="100" required></div>
+        <div class="field full"><label for="edit-email">Email</label><input id="edit-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field full"><label for="edit-bio">Bio</label><textarea id="edit-bio" name="bio" maxlength="400" placeholder="A short introduction (optional)"></textarea></div>
+        <div class="field full"><label for="edit-primary">Primary skills</label><input id="edit-primary" name="primary" type="text" placeholder="Java, Spring Boot, MySQL" required><small>Keep your three core skills separated by commas.</small></div>
+        <div class="field full"><label for="edit-additional">Additional technical skills</label><input id="edit-additional" name="additional" type="text" placeholder="HTML, CSS, JavaScript, React.js, Node.js, MongoDB, Git &amp; GitHub, Docker (Basics)"><small>Separate skills with commas.</small></div>
+        <div class="field full"><label for="edit-soft">Soft skills</label><input id="edit-soft" name="soft" type="text" placeholder="Communication, Problem Solving, Teamwork, Time Management"><small>Separate skills with commas.</small></div>
+        <div class="field full"><label for="edit-linkedin">LinkedIn URL</label><input id="edit-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-profile/"></div>
+        <div class="field full"><label for="edit-github">GitHub URL</label><input id="edit-github" name="github" type="url" placeholder="https://github.com/your-username"></div>
+        <div class="field full"><label for="edit-resume">Resume PDF</label><input id="edit-resume" name="resumeFile" type="file" accept="application/pdf,.pdf"><small>Uploading a PDF replaces the currently linked resume.</small></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn danger" id="reset-profile" type="button">Reset to Default</button>
+        <div class="modal-actions-right">
+          <button class="btn secondary" id="cancel-edit" type="button">Cancel</button>
+          <button class="btn" type="submit">Save Changes</button>
+        </div>
+      </div>
+      <input class="file-input" id="modal-avatar-file" type="file" accept="image/*" aria-label="Choose a new profile picture">
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const DEFAULT_PROFILE = {
+      name: 'Tushar Kalugade',
+      role: 'Software Engineer | Full-Stack Developer',
+      email: 'tusharkalugade2762@gmail.com',
+      linkedin: 'https://www.linkedin.com/in/tushar-kalugade-23b38434a/',
+      github: 'https://github.com/Tushar2762',
+      resume: 'https://drive.google.com/file/d/1X_QInIJJjXDB4l79hBBegkne1cEhVc1p/view?usp=sharing',
+      bio: 'I build reliable, user-focused applications across backend and frontend.',
+      primary: ['Java', 'Spring Boot', 'MySQL'],
+      additional: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Node.js', 'MongoDB', 'Git & GitHub', 'Docker (Basics)'],
+      soft: ['Communication', 'Problem Solving', 'Teamwork', 'Time Management'],
+      photo: ''
+    };
+    const SKILL_DETAILS = {
+      'Java': { percent: 90, description: 'Object-oriented application development.' },
+      'Spring Boot': { percent: 85, description: 'Building backend APIs and services.' },
+      'MySQL': { percent: 85, description: 'Relational data and efficient SQL.' }
+    };
+    const copyDefaultProfile = () => ({
+      ...DEFAULT_PROFILE,
+      primary: [...DEFAULT_PROFILE.primary],
+      additional: [...DEFAULT_PROFILE.additional],
+      soft: [...DEFAULT_PROFILE.soft]
+    });
+    const PROFILE_KEY = 'tushar-profile-data';
+    const root = document.documentElement;
+    const themeToggle = document.querySelector('.theme-toggle');
+    const dialog = document.querySelector('#edit-dialog');
+    const form = document.querySelector('#profile-form');
+    const toast = document.querySelector('#toast');
+    const modalAvatarFile = document.querySelector('#modal-avatar-file');
+    let profile = loadProfile();
+    let draftPhoto = null;
+    let selectedPrimarySkill = 'Java';
+    let toastTimer;
+
+    function loadProfile() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(PROFILE_KEY));
+        if (!stored || typeof stored !== 'object') return copyDefaultProfile();
+        const previousPrimary = ['Java', 'Spring Boot', 'React'];
+        const previousAdditional = ['Node.js', 'MySQL', 'MongoDB'];
+        const sameList = (a, b) => Array.isArray(a) && a.length === b.length && a.every((item, index) => item === b[index]);
+        return {
+          ...DEFAULT_PROFILE,
+          ...stored,
+          bio: typeof stored.bio === 'string' && stored.bio.trim() ? stored.bio : DEFAULT_PROFILE.bio,
+          linkedin: typeof stored.linkedin === 'string' ? stored.linkedin : DEFAULT_PROFILE.linkedin,
+          github: typeof stored.github === 'string' ? stored.github : DEFAULT_PROFILE.github,
+          resume: typeof stored.resume === 'string' ? stored.resume : '',
+          primary: !stored.soft && sameList(stored.primary, previousPrimary) ? [...DEFAULT_PROFILE.primary] : (Array.isArray(stored.primary) ? stored.primary.slice(0, 3) : [...DEFAULT_PROFILE.primary]),
+          additional: !stored.soft && sameList(stored.additional, previousAdditional) ? [...DEFAULT_PROFILE.additional] : (Array.isArray(stored.additional) ? stored.additional : [...DEFAULT_PROFILE.additional]),
+          soft: Array.isArray(stored.soft) ? stored.soft : [...DEFAULT_PROFILE.soft],
+          photo: typeof stored.photo === 'string' ? stored.photo : ''
+        };
+      } catch { return copyDefaultProfile(); }
+    }
+
+    function initials(name) {
+      return (name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('') || 'TK').toUpperCase();
+    }
+
+    function setAvatar(element, name, photo) {
+      element.replaceChildren();
+      if (photo) {
+        const image = document.createElement('img');
+        image.src = photo;
+        image.alt = '';
+        image.onerror = () => { element.textContent = initials(name); };
+        element.append(image);
+      } else {
+        element.textContent = initials(name);
+      }
+    }
+
+    function renderSkills(container, skills, primary) {
+      container.replaceChildren();
+      skills.filter(skill => skill.trim()).forEach(skill => {
+        const chip = document.createElement('span');
+        chip.className = primary ? 'skill primary' : 'skill';
+        chip.textContent = skill.trim();
+        container.append(chip);
+      });
+    }
+
+    function renderPrimarySkills() {
+      const container = document.querySelector('#primary-skills');
+      container.replaceChildren();
+      if (!profile.primary.includes(selectedPrimarySkill)) selectedPrimarySkill = profile.primary[0] || 'Java';
+      profile.primary.slice(0, 3).forEach(skillName => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'primary-tab';
+        button.setAttribute('role', 'tab');
+        button.setAttribute('aria-selected', String(skillName === selectedPrimarySkill));
+        button.textContent = skillName;
+        button.addEventListener('click', () => {
+          selectedPrimarySkill = skillName;
+          container.querySelectorAll('[role="tab"]').forEach(tab => tab.setAttribute('aria-selected', String(tab.textContent === skillName)));
+          updateSkillDetail();
+        });
+        container.append(button);
+      });
+      updateSkillDetail();
+    }
+
+    function updateSkillDetail() {
+      const detail = SKILL_DETAILS[selectedPrimarySkill] || { percent: 80, description: `Applying ${selectedPrimarySkill} to build thoughtful, maintainable software.` };
+      document.querySelector('#skill-detail-title').textContent = selectedPrimarySkill;
+      document.querySelector('#skill-percent').textContent = `${detail.percent}%`;
+      document.querySelector('#skill-progress').setAttribute('aria-valuenow', String(detail.percent));
+      document.querySelector('#skill-progress').setAttribute('aria-label', `${selectedPrimarySkill} proficiency`);
+      document.querySelector('#skill-progress-fill').style.width = `${detail.percent}%`;
+      document.querySelector('#skill-description').textContent = detail.description;
+    }
+
+    function renderProfile(photo = profile.photo) {
+      document.querySelector('#profile-name').textContent = profile.name;
+      document.querySelector('#profile-role').textContent = profile.role;
+      document.querySelector('#profile-email').textContent = profile.email;
+      document.querySelector('#profile-bio').textContent = profile.bio;
+      document.querySelector('#profile-bio').hidden = !profile.bio;
+      document.querySelector('#linkedin-link').href = profile.linkedin || DEFAULT_PROFILE.linkedin;
+      document.querySelector('#github-link').href = profile.github || DEFAULT_PROFILE.github;
+      document.querySelector('#resume-link').href = profile.resume || DEFAULT_PROFILE.resume;
+      setAvatar(document.querySelector('#profile-avatar'), profile.name, photo);
+      setAvatar(document.querySelector('#modal-avatar'), profile.name, photo);
+      renderPrimarySkills();
+      renderSkills(document.querySelector('#additional-skills'), profile.additional, false);
+      renderSkills(document.querySelector('#soft-skills'), profile.soft, false);
+      document.title = `${profile.name} | ${profile.role}`;
+    }
+
+    function notify(message, duration = 2300) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeToggle.innerHTML = dark ? '&#9788;' : '&#9790;';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#18181b' : '#fdf2f8';
+    }
+
+    function openEditor() {
+      draftPhoto = profile.photo;
+      form.elements.name.value = profile.name;
+      form.elements.role.value = profile.role;
+      form.elements.email.value = profile.email;
+      form.elements.bio.value = profile.bio;
+      form.elements.primary.value = profile.primary.join(', ');
+      form.elements.additional.value = profile.additional.join(', ');
+      form.elements.soft.value = profile.soft.join(', ');
+      form.elements.linkedin.value = profile.linkedin;
+      form.elements.github.value = profile.github;
+      form.elements.resumeFile.value = '';
+      setAvatar(document.querySelector('#modal-avatar'), profile.name, draftPhoto);
+      dialog.showModal();
+    }
+
+    function compressPhoto(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener('error', () => reject(new Error('Could not read that image.')));
+        reader.addEventListener('load', () => {
+          const image = new Image();
+          image.addEventListener('error', () => reject(new Error('Could not decode that image.')));
+          image.addEventListener('load', () => {
+            const scale = Math.min(1, 300 / Math.max(image.naturalWidth, image.naturalHeight));
+            const width = Math.max(1, Math.round(image.naturalWidth * scale));
+            const height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext('2d');
+            if (!context) { reject(new Error('Canvas is unavailable.')); return; }
+            context.fillStyle = '#ffffff';
+            context.fillRect(0, 0, width, height);
+            context.drawImage(image, 0, 0, width, height);
+            try { resolve(canvas.toDataURL('image/jpeg', 0.82)); }
+            catch (error) { reject(error); }
+          });
+          image.src = reader.result;
+        });
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function readPhoto(file) {
+      if (!file) return;
+      if (file.type && !file.type.startsWith('image/')) { notify('Please choose an image file.'); return; }
+      try {
+        const compressedPhoto = await compressPhoto(file);
+        draftPhoto = compressedPhoto;
+        const updatedProfile = { ...profile, photo: compressedPhoto };
+        let saved = false;
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(updatedProfile));
+          saved = true;
+        } catch (storageError) {
+          // Keep the photo in memory so it remains visible for this session.
+        }
+        profile = updatedProfile;
+        setAvatar(document.querySelector('#profile-avatar'), profile.name, compressedPhoto);
+        setAvatar(document.querySelector('#modal-avatar'), form.elements.name.value || profile.name, compressedPhoto);
+        if (!saved) notify('Photo updated for this session; browser storage is unavailable.');
+      } catch (error) {
+        notify('Could not process that image. Please try another.');
+      }
+    }
+
+    renderProfile();
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (error) { /* Storage can be blocked for local files. */ }
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      try { localStorage.setItem('profile-theme', nextTheme); } catch (error) { /* Theme still updates for this session. */ }
+    });
+    document.querySelector('#edit-profile-button').addEventListener('click', openEditor);
+    document.querySelector('#close-modal').addEventListener('click', () => dialog.close('cancel'));
+    document.querySelector('#cancel-edit').addEventListener('click', () => dialog.close('cancel'));
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close('cancel'); });
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue !== 'save' && dialog.returnValue !== 'reset') renderProfile();
+      draftPhoto = null;
+      modalAvatarFile.value = '';
+    });
+    document.querySelector('#avatar-edit-button').addEventListener('click', () => {
+      openEditor();
+      modalAvatarFile.click();
+    });
+    document.querySelector('#modal-avatar-edit-button').addEventListener('click', () => modalAvatarFile.click());
+    document.querySelector('#choose-photo-button').addEventListener('click', () => modalAvatarFile.click());
+    document.querySelector('#remove-photo-button').addEventListener('click', () => {
+      const updatedProfile = { ...profile, photo: '' };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(updatedProfile));
+        profile = updatedProfile;
+        draftPhoto = '';
+        modalAvatarFile.value = '';
+        setAvatar(document.querySelector('#profile-avatar'), profile.name, '');
+        setAvatar(document.querySelector('#modal-avatar'), form.elements.name.value || profile.name, '');
+        notify('Profile photo removed.');
+      } catch (error) {
+        notify('Could not remove the saved photo. Please try again.', 3000);
+      }
+    });
+    modalAvatarFile.addEventListener('change', () => {
+      const selectedFile = modalAvatarFile.files[0];
+      modalAvatarFile.value = '';
+      readPhoto(selectedFile);
+    });
+
+    form.elements.name.addEventListener('input', () => {
+      if (!draftPhoto) setAvatar(document.querySelector('#modal-avatar'), form.elements.name.value, '');
+    });
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener('load', () => resolve(reader.result));
+        reader.addEventListener('error', () => reject(new Error('File could not be read.')));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const splitSkills = value => value.split(',').map(item => item.trim()).filter(Boolean);
+      const primarySkills = splitSkills(form.elements.primary.value);
+      if (primarySkills.length !== 3) {
+        notify('Please enter exactly three primary skills.');
+        form.elements.primary.focus();
+        return;
+      }
+      let resumeData = profile.resume;
+      const resumeFile = form.elements.resumeFile.files[0];
+      if (resumeFile) {
+        if (resumeFile.type !== 'application/pdf' && !resumeFile.name.toLowerCase().endsWith('.pdf')) {
+          notify('Please choose a PDF resume.');
+          return;
+        }
+        try { resumeData = await readFileAsDataURL(resumeFile); }
+        catch (error) { notify('Could not read the resume PDF.'); return; }
+      }
+      const updatedProfile = {
+        name: form.elements.name.value.trim(),
+        role: form.elements.role.value.trim(),
+        email: form.elements.email.value.trim(),
+        linkedin: form.elements.linkedin.value.trim() || DEFAULT_PROFILE.linkedin,
+        github: form.elements.github.value.trim() || DEFAULT_PROFILE.github,
+        resume: resumeData,
+        bio: form.elements.bio.value.trim(),
+        primary: primarySkills,
+        additional: splitSkills(form.elements.additional.value),
+        soft: splitSkills(form.elements.soft.value),
+        photo: draftPhoto || ''
+      };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(updatedProfile));
+        profile = updatedProfile;
+        renderProfile();
+        dialog.close('save');
+        notify('Profile updated!');
+      } catch (error) {
+        notify('Could not save. The selected image may be too large.', 3200);
+      }
+    });
+
+    document.querySelector('#reset-profile').addEventListener('click', () => {
+      profile = copyDefaultProfile();
+      try {
+        localStorage.removeItem(PROFILE_KEY);
+        renderProfile();
+        dialog.close('reset');
+        notify('Profile reset to default.');
+      } catch (error) {
+        notify('Could not reset the saved profile.', 3000);
+      }
+    });
+
+    const moreToggle = document.querySelector('#more-toggle');
+    const moreSkills = document.querySelector('#more-skills');
+    moreToggle.addEventListener('click', () => {
+      const expanded = moreToggle.getAttribute('aria-expanded') !== 'true';
+      moreToggle.setAttribute('aria-expanded', String(expanded));
+      moreSkills.hidden = !expanded;
+      moreToggle.replaceChildren(document.createTextNode(expanded ? 'Show Less ' : 'More Skills (+12) '));
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = expanded ? '\u25B4' : '\u25BE';
+      moreToggle.append(arrow);
+    });
+
+    async function copyEmail() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(profile.email);
+        } else {
+          const helper = document.createElement('textarea');
+          helper.value = profile.email;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed'; helper.style.opacity = '0';
+          document.body.appendChild(helper); helper.select();
+          const copied = document.execCommand('copy'); helper.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        notify('Copied!');
+      } catch (error) { notify('Copy failed — please copy the email above.', 3000); }
+    }
+    document.querySelector('#copy-button').addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>
